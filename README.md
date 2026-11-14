@@ -12,11 +12,16 @@
 
 The entire core application executes directly inside the user's browser with **zero traditional backend requirements** (no Node.js backend server, no Python/Flask/FastAPI/Django, and no backend database server).
 
+![MathVision Overview Dashboard](./docs/images/overview.png)
+
 ---
 
 ## 🌟 Key Capabilities
 
 ### 1. 2D Graph Explorer (Plotly.js)
+
+![2D Graph Explorer](./docs/images/2d-graph-explorer.png)
+
 - Explicit functions: $y = f(x)$
 - Implicit equations: $x^2 + y^2 = 25$, ellipses, hyperbolas, lemniscates via continuous 2D contour slices
 - Polar functions: $r = f(\theta)$
@@ -31,6 +36,9 @@ The entire core application executes directly inside the user's browser with **z
   - Export to PNG and SVG
 
 ### 2. 3D Visualisation Studio (Three.js WebGL)
+
+![3D Visualisation Studio](./docs/images/3d-surface-studio.png)
+
 - 3D continuous surface manifolds: $z = f(x, y)$
 - Interactive orbital navigation (rotate, pan, zoom, reset camera)
 - Colormaps: Viridis, Plasma, CoolWarm, Spectral, and Cyberpunk Neon
@@ -40,6 +48,9 @@ The entire core application executes directly inside the user's browser with **z
 - One-click WebGL snapshot export
 
 ### 3. Equation Solver & Step-by-Step Proofs
+
+![Equation Solver](./docs/images/equation-solver.png)
+
 - **Algebra**: Symbolic equation solving, polynomial roots, factorization, expansion, and simplification
 - **Calculus**: Symbolic differentiation $f'(x)$, indefinite integrals $\int f(x) dx$, definite integrals $\int_a^b f(x) dx$, and limits $\lim_{x \to a} f(x)$
 - **Linear Algebra**: Matrix addition, multiplication, determinants $\det(A)$, inverses $A^{-1}$, transposes, and 2x2 eigenvalues $\lambda$
@@ -47,6 +58,8 @@ The entire core application executes directly inside the user's browser with **z
 - **Verified Proofs**: Every solution renders individual transformation steps, mathematical explanations, LaTeX expressions, and verification badges
 
 ### 4. Calculus Lab
+
+![Calculus Lab](./docs/images/calculus-lab.png)
 - **Differentiation Visualizer**: Draggable point $x_0$, dynamic tangent line $y - y_0 = m(x - x_0)$, live slope indicator, automated curve movement animation, and overlay of $f'(x)$
 - **Integration Visualizer**: Definite integrals over $[a, b]$, interactive Riemann rectangles (Left, Right, Midpoint, Trapezoid, Simpson's rule), adjustable slice count $N$, and exact vs. approximate area comparison
 - **Limits Visualizer**: Left-hand $\lim_{x \to a^-}$, right-hand $\lim_{x \to a^+}$, and two-sided limit convergence tables with $\Delta \to 0$
@@ -97,8 +110,8 @@ The entire core application executes directly inside the user's browser with **z
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/mathvision.git
-cd mathvision
+git clone https://github.com/zuhayr420/Equation-Visualizer.git
+cd Equation-Visualizer
 
 # Install dependencies
 npm install
