@@ -178,12 +178,12 @@ export const CalculusLab: React.FC = () => {
       paper_bgcolor: paperColor,
       plot_bgcolor: bgColor,
       font: { family: 'Times New Roman, Times, serif', color: textColor, size: isCompact ? 11 : 12 },
-      margin: isCompact ? { l: 38, r: 12, t: 24, b: 64 } : { l: 50, r: 25, t: 25, b: 40 },
+      margin: isCompact ? { l: 38, r: 12, t: 18, b: 84 } : { l: 50, r: 25, t: 25, b: 40 },
       xaxis: { range: [-4, 4], showgrid: true, gridcolor: gridColor, zerolinecolor: gridColor },
       yaxis: { range: [-6, 6], showgrid: true, gridcolor: gridColor, zerolinecolor: gridColor },
       shapes,
       legend: isCompact
-        ? { orientation: 'h', y: -0.18, yanchor: 'top', x: 0.5, xanchor: 'center', font: { family: 'Times New Roman, Times, serif', size: 10, color: textColor } }
+        ? { orientation: 'h', y: -0.28, yanchor: 'top', x: 0.5, xanchor: 'center', font: { family: 'Times New Roman, Times, serif', size: 10, color: textColor } }
         : { orientation: 'h', y: 1.05, x: 1, xanchor: 'right', font: { family: 'Times New Roman, Times, serif', size: 12, color: textColor } },
       hovermode: 'closest',
     };

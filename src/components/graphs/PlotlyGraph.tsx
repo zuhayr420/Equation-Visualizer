@@ -200,7 +200,7 @@ export const PlotlyGraph: React.FC = () => {
         color: textColor,
         size: isCompact ? 11 : 12,
       },
-      margin: isCompact ? { l: 38, r: 12, t: 24, b: 64 } : { l: 50, r: 25, t: 30, b: 45 },
+      margin: isCompact ? { l: 38, r: 12, t: 18, b: 84 } : { l: 50, r: 25, t: 30, b: 45 },
       xaxis: {
         range: [graphSettings.xMin, graphSettings.xMax],
         showgrid: showGridState,
@@ -229,7 +229,7 @@ export const PlotlyGraph: React.FC = () => {
         ? {
             orientation: 'h',
             yanchor: 'top',
-            y: -0.18,
+            y: -0.28,
             xanchor: 'center',
             x: 0.5,
             font: { family: 'Times New Roman, Times, serif', size: 10, color: textColor },
