@@ -171,16 +171,20 @@ export const CalculusLab: React.FC = () => {
       });
     }
 
+    const isCompact = plotDivRef.current.clientWidth < 520;
+
     const layout = {
       autosize: true,
       paper_bgcolor: paperColor,
       plot_bgcolor: bgColor,
-      font: { family: 'Times New Roman, Times, serif', color: textColor, size: 12 },
-      margin: { l: 50, r: 25, t: 25, b: 40 },
+      font: { family: 'Times New Roman, Times, serif', color: textColor, size: isCompact ? 11 : 12 },
+      margin: isCompact ? { l: 38, r: 12, t: 24, b: 64 } : { l: 50, r: 25, t: 25, b: 40 },
       xaxis: { range: [-4, 4], showgrid: true, gridcolor: gridColor, zerolinecolor: gridColor },
       yaxis: { range: [-6, 6], showgrid: true, gridcolor: gridColor, zerolinecolor: gridColor },
       shapes,
-      legend: { orientation: 'h', y: 1.05, x: 1, xanchor: 'right', font: { family: 'Times New Roman, Times, serif', size: 12, color: textColor } },
+      legend: isCompact
+        ? { orientation: 'h', y: -0.18, yanchor: 'top', x: 0.5, xanchor: 'center', font: { family: 'Times New Roman, Times, serif', size: 10, color: textColor } }
+        : { orientation: 'h', y: 1.05, x: 1, xanchor: 'right', font: { family: 'Times New Roman, Times, serif', size: 12, color: textColor } },
       hovermode: 'closest',
     };
 
@@ -198,6 +202,26 @@ export const CalculusLab: React.FC = () => {
     taylorCenter,
     theme,
   ]);
+
+  // Resize observer so Plotly adapts to sidebar toggles and mobile rotation
+  useEffect(() => {
+    if (!plotDivRef.current) return;
+    const p = getPlotly();
+    const el = plotDivRef.current;
+    const handleResize = () => {
+      if (el) p.Plots.resize(el);
+    };
+    window.addEventListener('resize', handleResize);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (observer) observer.disconnect();
+    };
+  }, []);
 
   // Calculated values
   const currentTangent = CalculusEngine.getTangentLine(fn, x0);
@@ -234,15 +258,16 @@ export const CalculusLab: React.FC = () => {
             value={expr}
             onChange={(e) => setExpr(e.target.value)}
             placeholder="Enter function f(x) e.g. x^3 - 3x or sin(x)..."
-            className="flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
+            className="flex-1 min-w-0 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
           />
         </div>
 
         {/* Module Tabs */}
-        <div className="flex items-center gap-1.5 border-t border-border/70 pt-2.5 overflow-x-auto text-xs">
+        <div className="flex items-center gap-1.5 border-t border-border/70 pt-2.5 overflow-x-auto pb-1 text-xs">
           <button
+            type="button"
             onClick={() => setActiveTab('derivative')}
-            className={`px-3 py-1.5 rounded-sm font-semibold transition-colors ${
+            className={`px-3 py-2 sm:py-1.5 rounded-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
               activeTab === 'derivative'
                 ? 'bg-text-main text-background border border-text-main'
                 : 'bg-panel border border-border text-text-muted hover:text-text-main hover:bg-panel-hover'
@@ -251,8 +276,9 @@ export const CalculusLab: React.FC = () => {
             Differentiation & Tangent Line
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('integral')}
-            className={`px-3 py-1.5 rounded-sm font-semibold transition-colors ${
+            className={`px-3 py-2 sm:py-1.5 rounded-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
               activeTab === 'integral'
                 ? 'bg-text-main text-background border border-text-main'
                 : 'bg-panel border border-border text-text-muted hover:text-text-main hover:bg-panel-hover'
@@ -261,8 +287,9 @@ export const CalculusLab: React.FC = () => {
             Definite Integration & Riemann Sums
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('limits')}
-            className={`px-3 py-1.5 rounded-sm font-semibold transition-colors ${
+            className={`px-3 py-2 sm:py-1.5 rounded-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
               activeTab === 'limits'
                 ? 'bg-text-main text-background border border-text-main'
                 : 'bg-panel border border-border text-text-muted hover:text-text-main hover:bg-panel-hover'
@@ -271,8 +298,9 @@ export const CalculusLab: React.FC = () => {
             Limits & Continuity Analysis
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('taylor')}
-            className={`px-3 py-1.5 rounded-sm font-semibold transition-colors ${
+            className={`px-3 py-2 sm:py-1.5 rounded-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
               activeTab === 'taylor'
                 ? 'bg-text-main text-background border border-text-main'
                 : 'bg-panel border border-border text-text-muted hover:text-text-main hover:bg-panel-hover'
@@ -286,12 +314,12 @@ export const CalculusLab: React.FC = () => {
       {/* Main Grid: Visualizer Canvas + Interactive Parameter Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Left Plotly Visualizer */}
-        <div className="lg:col-span-2 rounded-md border border-border bg-panel overflow-hidden">
-          <div className="px-3.5 py-2 border-b border-border bg-panel-hover/50 text-xs font-bold text-text-main flex items-center justify-between">
-            <span>Dynamic Calculus Canvas</span>
-            <span className="text-text-muted capitalize">{activeTab} Mode</span>
+        <div className="lg:col-span-2 rounded-md border border-border bg-panel overflow-hidden min-w-0">
+          <div className="px-3.5 py-2 border-b border-border bg-panel-hover/50 text-xs font-bold text-text-main flex items-center justify-between gap-2">
+            <span className="truncate">Dynamic Calculus Canvas</span>
+            <span className="text-text-muted capitalize whitespace-nowrap">{activeTab} Mode</span>
           </div>
-          <div ref={plotDivRef} className="w-full h-[480px] bg-background" />
+          <div ref={plotDivRef} className="w-full h-[320px] sm:h-[400px] lg:h-[480px] bg-background" />
         </div>
 
         {/* Right Interactive Controls based on active module */}

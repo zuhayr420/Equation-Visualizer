@@ -46,9 +46,14 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
-        className={`w-full ${maxWidthClasses[maxWidth]} rounded-md border border-border bg-panel shadow-lg p-5 relative`}
+        className={`w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] max-h-[90dvh] overflow-y-auto rounded-md border border-border bg-panel shadow-lg p-4 sm:p-5 relative`}
       >
         <div className="flex items-start justify-between mb-3.5 border-b border-border/70 pb-2.5">
           <div>

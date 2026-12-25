@@ -84,7 +84,7 @@ export const LibraryPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* File Import Button */}
           <label className="cursor-pointer">
             <input
@@ -199,23 +199,29 @@ export const LibraryPage: React.FC = () => {
 
                   <div className="flex items-center gap-1">
                     <button
+                      type="button"
                       onClick={() => duplicateProject(proj.id)}
-                      className="p-1 rounded-sm hover:bg-border/60 text-text-muted hover:text-text-main transition-colors"
+                      className="p-1.5 sm:p-1 rounded-sm hover:bg-border/60 text-text-muted hover:text-text-main transition-colors"
                       title="Duplicate project"
+                      aria-label="Duplicate project"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
                     <button
+                      type="button"
                       onClick={() => ExportService.exportProjectJSON(proj)}
-                      className="p-1 rounded-sm hover:bg-border/60 text-text-muted hover:text-text-main transition-colors"
+                      className="p-1.5 sm:p-1 rounded-sm hover:bg-border/60 text-text-muted hover:text-text-main transition-colors"
                       title="Export JSON"
+                      aria-label="Export JSON"
                     >
                       <Download className="w-3.5 h-3.5" />
                     </button>
                     <button
+                      type="button"
                       onClick={() => deleteProject(proj.id)}
-                      className="p-1 rounded-sm hover:bg-panel-hover text-text-muted hover:text-text-main transition-colors"
+                      className="p-1.5 sm:p-1 rounded-sm hover:bg-panel-hover text-text-muted hover:text-text-main transition-colors"
                       title="Delete project"
+                      aria-label="Delete project"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

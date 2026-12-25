@@ -49,9 +49,9 @@ export const EquationList: React.FC = () => {
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           placeholder="Enter equation (e.g. y = 3x^2 - 2x + 1 or x^2 + y^2 = 16)..."
-          className="flex-1 rounded-md border border-border bg-panel px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
+          className="flex-1 min-w-0 rounded-md border border-border bg-panel px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
         />
-        <Button variant="primary" size="sm" type="submit">
+        <Button variant="primary" size="sm" type="submit" className="flex-shrink-0">
           <Plus className="w-3.5 h-3.5" />
           <span>Add</span>
         </Button>

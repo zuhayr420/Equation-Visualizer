@@ -58,8 +58,9 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
 
   useEffect(() => {
     if (!mountRef.current) return;
-    const width = mountRef.current.clientWidth;
-    const height = 550;
+    const container = mountRef.current;
+    const width = Math.max(container.clientWidth, 240);
+    const height = Math.max(container.clientHeight, 320);
 
     // Scene
     const scene = new THREE.Scene();
@@ -76,8 +77,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    mountRef.current.innerHTML = '';
-    mountRef.current.appendChild(renderer.domElement);
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
     // Controls
@@ -115,18 +116,26 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       scene.add(gridHelper);
     }
 
-    // Resize Handler
+    // Resize Handler (handles sidebar toggle, window resize, and mobile rotation)
     const handleResize = () => {
       if (!mountRef.current || !rendererRef.current || !cameraRef.current) return;
-      const w = mountRef.current.clientWidth;
-      cameraRef.current.aspect = w / height;
+      const w = Math.max(mountRef.current.clientWidth, 1);
+      const h = Math.max(mountRef.current.clientHeight, 1);
+      cameraRef.current.aspect = w / h;
       cameraRef.current.updateProjectionMatrix();
-      rendererRef.current.setSize(w, height);
+      rendererRef.current.setSize(w, h);
     };
     window.addEventListener('resize', handleResize);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(container);
+    }
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      if (observer) observer.disconnect();
+      controls.dispose();
       renderer.dispose();
     };
   }, [showAxes, showGrid]);
@@ -136,9 +145,23 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     if (!sceneRef.current) return;
     const scene = sceneRef.current;
 
-    // Remove old meshes
-    if (meshRef.current) scene.remove(meshRef.current);
-    if (wireframeMeshRef.current) scene.remove(wireframeMeshRef.current);
+    // Remove and dispose old meshes to avoid WebGL memory leaks on mobile
+    if (meshRef.current) {
+      scene.remove(meshRef.current);
+      meshRef.current.geometry.dispose();
+      const mat = meshRef.current.material;
+      if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
+      else mat.dispose();
+      meshRef.current = null;
+    }
+    if (wireframeMeshRef.current) {
+      scene.remove(wireframeMeshRef.current);
+      wireframeMeshRef.current.geometry.dispose();
+      const mat = wireframeMeshRef.current.material;
+      if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
+      else mat.dispose();
+      wireframeMeshRef.current = null;
+    }
 
     const parsed = parseEquation(equationStr);
     const compileFn = parsed.compiledFn || ((scope: any) => scope.x * scope.x - scope.y * scope.y);
@@ -293,39 +316,48 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   };
 
   return (
-    <div className="relative rounded-md border border-border bg-panel overflow-hidden">
+    <div className="relative rounded-md border border-border bg-panel overflow-hidden w-full min-w-0">
       {/* 3D Viewport Controls Bar */}
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-border bg-panel-hover/50 text-xs">
-        <div className="flex items-center gap-2">
-          <Box className="w-3.5 h-3.5 text-text-main" />
-          <span className="font-bold text-text-main">3D Surface Viewport</span>
-          <span className="text-text-muted hidden sm:inline text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 sm:px-3.5 py-2 border-b border-border bg-panel-hover/50 text-xs">
+        <div className="flex items-center gap-2 min-w-0">
+          <Box className="w-3.5 h-3.5 text-text-main flex-shrink-0" />
+          <span className="font-bold text-text-main whitespace-nowrap">3D Surface Viewport</span>
+          <span className="text-text-muted hidden lg:inline text-xs whitespace-nowrap">
             (Rotate: Left-drag, Pan: Right-drag, Zoom: Scroll)
+          </span>
+          <span className="text-text-muted inline sm:hidden text-[11px] truncate">
+            Drag to orbit · Pinch to zoom
           </span>
         </div>
 
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={() => setAnimating(!animating)}
-            className={`p-1 rounded-sm transition-colors flex items-center gap-1 text-xs ${
+            className={`p-1.5 sm:p-1 rounded-sm transition-colors flex items-center gap-1 text-xs ${
               animating ? 'bg-text-main text-background font-bold' : 'text-text-muted hover:bg-panel'
             }`}
             title={animating ? 'Pause Animation' : 'Animate Time (t)'}
+            aria-label={animating ? 'Pause Animation' : 'Animate Time (t)'}
           >
             {animating ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span className="text-xs">t</span>
           </button>
           <button
+            type="button"
             onClick={handleResetCamera}
-            className="p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
+            className="p-1.5 sm:p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
             title="Reset Camera Angle"
+            aria-label="Reset Camera Angle"
           >
             <Camera className="w-3.5 h-3.5" />
           </button>
           <button
+            type="button"
             onClick={handleExportPNG}
-            className="p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
+            className="p-1.5 sm:p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
             title="Export 3D Snapshot"
+            aria-label="Export 3D Snapshot"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
@@ -333,7 +365,10 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       </div>
 
       {/* WebGL Canvas Mount */}
-      <div ref={mountRef} className="w-full h-[550px] cursor-grab active:cursor-grabbing" />
+      <div
+        ref={mountRef}
+        className="w-full h-[320px] sm:h-[440px] lg:h-[540px] cursor-grab active:cursor-grabbing touch-none"
+      />
     </div>
   );
 };

@@ -189,6 +189,8 @@ export const PlotlyGraph: React.FC = () => {
       }
     }
 
+    const isCompact = containerRef.current.clientWidth < 520;
+
     const layout = {
       autosize: true,
       paper_bgcolor: paperColor,
@@ -196,9 +198,9 @@ export const PlotlyGraph: React.FC = () => {
       font: {
         family: 'Times New Roman, Times, serif',
         color: textColor,
-        size: 12,
+        size: isCompact ? 11 : 12,
       },
-      margin: { l: 50, r: 25, t: 30, b: 45 },
+      margin: isCompact ? { l: 38, r: 12, t: 24, b: 64 } : { l: 50, r: 25, t: 30, b: 45 },
       xaxis: {
         range: [graphSettings.xMin, graphSettings.xMax],
         showgrid: showGridState,
@@ -223,14 +225,23 @@ export const PlotlyGraph: React.FC = () => {
         ticks: 'outside',
         title: { text: 'y', font: { family: 'Times New Roman, Times, serif', size: 13, color: textColor } },
       },
-      legend: {
-        orientation: 'h',
-        yanchor: 'bottom',
-        y: 1.02,
-        xanchor: 'right',
-        x: 1,
-        font: { family: 'Times New Roman, Times, serif', size: 12, color: textColor },
-      },
+      legend: isCompact
+        ? {
+            orientation: 'h',
+            yanchor: 'top',
+            y: -0.18,
+            xanchor: 'center',
+            x: 0.5,
+            font: { family: 'Times New Roman, Times, serif', size: 10, color: textColor },
+          }
+        : {
+            orientation: 'h',
+            yanchor: 'bottom',
+            y: 1.02,
+            xanchor: 'right',
+            x: 1,
+            font: { family: 'Times New Roman, Times, serif', size: 12, color: textColor },
+          },
       hovermode: 'closest',
       dragmode: 'pan',
     };
@@ -238,7 +249,7 @@ export const PlotlyGraph: React.FC = () => {
     const config = {
       responsive: true,
       displayModeBar: false,
-      scrollZoom: true,
+      scrollZoom: !isCompact,
     };
 
     p.react(containerRef.current, traces, layout, config);
@@ -267,15 +278,24 @@ export const PlotlyGraph: React.FC = () => {
     };
   }, [equations, graphSettings, showGridState, showKeyPoints, theme, setGraphSettings]);
 
-  // Window resize observer
+  // Window & container resize observer (handles sidebar collapse & mobile rotation)
   useEffect(() => {
     if (!containerRef.current) return;
     const p = getPlotly();
+    const el = containerRef.current;
     const handleResize = () => {
-      if (containerRef.current) p.Plots.resize(containerRef.current);
+      if (el) p.Plots.resize(el);
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   const handleZoom = (factor: number) => {
@@ -293,12 +313,12 @@ export const PlotlyGraph: React.FC = () => {
   };
 
   return (
-    <div className="relative flex flex-col rounded-md border border-border bg-panel overflow-hidden">
+    <div className="relative flex flex-col rounded-md border border-border bg-panel overflow-hidden w-full min-w-0">
       {/* Top Toolbar */}
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-border bg-panel-hover/50 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-text-main">2D Coordinate Plane</span>
-          <span className="text-text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 sm:px-3.5 py-2 border-b border-border bg-panel-hover/50 text-xs">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-bold text-text-main whitespace-nowrap">2D Coordinate Plane</span>
+          <span className="text-text-muted hidden sm:inline whitespace-nowrap">
             [{graphSettings.xMin}, {graphSettings.xMax}] × [{graphSettings.yMin}, {graphSettings.yMax}]
           </span>
         </div>
@@ -306,49 +326,61 @@ export const PlotlyGraph: React.FC = () => {
         {/* Action icons */}
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={() => handleZoom(0.75)}
-            className="p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
+            className="p-1.5 sm:p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
             title="Zoom In"
+            aria-label="Zoom In"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <button
+            type="button"
             onClick={() => handleZoom(1.25)}
-            className="p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
+            className="p-1.5 sm:p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
             title="Zoom Out"
+            aria-label="Zoom Out"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
           <button
+            type="button"
             onClick={resetGraphBounds}
-            className="p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
+            className="p-1.5 sm:p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
             title="Reset to [-10, 10]"
+            aria-label="Reset bounds"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
-          <div className="h-3.5 w-px bg-border mx-1" />
+          <div className="h-3.5 w-px bg-border mx-0.5 sm:mx-1" />
           <button
+            type="button"
             onClick={() => setShowGridState(!showGridState)}
-            className={`p-1 rounded-sm transition-colors ${
+            className={`p-1.5 sm:p-1 rounded-sm transition-colors ${
               showGridState ? 'bg-text-main text-background font-bold' : 'text-text-muted hover:bg-panel'
             }`}
             title="Toggle Grid"
+            aria-label="Toggle Grid"
           >
             <Grid className="w-3.5 h-3.5" />
           </button>
           <button
+            type="button"
             onClick={() => setShowKeyPoints(!showKeyPoints)}
-            className={`p-1 rounded-sm transition-colors ${
+            className={`p-1.5 sm:p-1 rounded-sm transition-colors ${
               showKeyPoints ? 'bg-text-main text-background font-bold' : 'text-text-muted hover:bg-panel'
             }`}
             title="Toggle Roots and Extrema Markers"
+            aria-label="Toggle Roots and Extrema Markers"
           >
             <Crosshair className="w-3.5 h-3.5" />
           </button>
           <button
+            type="button"
             onClick={() => ExportService.exportPlotlyGraph('plotly-graph-container', 'png')}
-            className="p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
+            className="p-1.5 sm:p-1 rounded-sm hover:bg-border/50 text-text-muted hover:text-text-main transition-colors"
             title="Export PNG"
+            aria-label="Export PNG"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
@@ -359,7 +391,7 @@ export const PlotlyGraph: React.FC = () => {
       <div
         id="plotly-graph-container"
         ref={containerRef}
-        className="w-full h-[520px] bg-background"
+        className="w-full h-[340px] sm:h-[430px] lg:h-[520px] bg-background"
       />
     </div>
   );

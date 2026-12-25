@@ -71,13 +71,13 @@ export const VirtualKeypad: React.FC<VirtualKeypadProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-8 gap-1 text-xs">
+      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-1.5 md:gap-1 text-xs">
         {keys.flat().map((k, idx) => (
           <button
             key={idx}
             type="button"
             onClick={() => onInsert(mapTokenToInsert(k))}
-            className="h-7 rounded-sm bg-panel hover:bg-text-main hover:text-background border border-border text-text-main font-semibold transition-colors flex items-center justify-center text-xs"
+            className="h-10 sm:h-8 md:h-7 rounded-sm bg-panel hover:bg-text-main hover:text-background active:bg-text-main active:text-background border border-border text-text-main font-semibold transition-colors flex items-center justify-center text-xs"
           >
             {k.replace(/\\/g, '')}
           </button>

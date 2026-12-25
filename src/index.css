@@ -49,14 +49,76 @@ p, span, a, label, table, th, td, div {
   font-family: 'Times New Roman', Times, serif;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   letter-spacing: 0.01em;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Remove 300ms tap delay and accidental double-tap zoom on controls */
+button,
+a,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs on narrow screens */
+@media (max-width: 767px) {
+  input[type='text'],
+  input[type='number'],
+  input[type='password'],
+  input[type='url'],
+  input[type='search'],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Larger touch-friendly range slider thumbs on mobile */
+  input[type='range'] {
+    height: 28px;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Smooth momentum scrolling for horizontal/vertical overflow containers */
+.overflow-x-auto,
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Safe-area helpers for notched mobile displays */
+.safe-area-x {
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+
+.safe-area-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 /* Restrained, professional monochrome scrollbars */
@@ -78,11 +140,21 @@ body {
   background: var(--color-text-muted);
 }
 
-/* KaTeX custom tweaks: preserve math glyph positioning */
+/* KaTeX custom tweaks: preserve math glyph positioning & mobile scrollability */
 .katex-display {
   margin: 0.5em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-bottom: 2px;
 }
 
 .katex {
   font-size: 1.05em;
+}
+
+@media (max-width: 639px) {
+  .katex {
+    font-size: 0.95em;
+  }
 }

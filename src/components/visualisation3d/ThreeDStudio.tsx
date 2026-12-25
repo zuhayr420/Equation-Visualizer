@@ -33,7 +33,7 @@ export const ThreeDStudio: React.FC = () => {
               3D Mathematical Surface Studio
             </h2>
             <p className="text-xs text-text-muted mt-0.5">
-              Render continuous 2-manifold surfaces $z = f(x, y)$ in WebGL with interactive orbital navigation.
+              Render continuous 2-manifold surfaces z = f(x, y) in WebGL with interactive orbital navigation.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -51,7 +51,7 @@ export const ThreeDStudio: React.FC = () => {
             value={equationStr}
             onChange={(e) => setEquationStr(e.target.value)}
             placeholder="Enter 3D equation e.g. z = sin(x)*cos(y) or z = x^2 + y^2..."
-            className="flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
+            className="flex-1 min-w-0 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
           />
         </div>
 
@@ -171,10 +171,10 @@ export const ThreeDStudio: React.FC = () => {
                 • Include <code className="text-text-main font-semibold">t</code> in your expression (e.g. <code className="text-text-muted">z = sin(x - t)</code>) to watch animated wave oscillations.
               </p>
               <p>
-                • Drag with left mouse button to rotate viewpoint around origin $(0, 0, 0)$.
+                • Drag (or swipe with one finger on mobile) to rotate viewpoint around origin (0, 0, 0).
               </p>
               <p>
-                • Right-click and drag to translate/pan the camera frame.
+                • Right-click drag (or two-finger pan/pinch on mobile) to translate and zoom the camera.
               </p>
             </div>
           </Card>

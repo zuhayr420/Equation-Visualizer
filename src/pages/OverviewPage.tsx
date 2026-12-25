@@ -37,7 +37,7 @@ export const OverviewPage: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Workspace Header Panel */}
-      <div className="rounded-md border border-border bg-panel p-5">
+      <div className="rounded-md border border-border bg-panel p-4 sm:p-5">
         <div className="max-w-3xl space-y-2.5">
           <Badge variant="primary" className="mb-0.5">
             Client-Side Mathematical Platform
@@ -50,16 +50,16 @@ export const OverviewPage: React.FC = () => {
           </p>
 
           {/* Quick Input Box */}
-          <form onSubmit={handleQuickAdd} className="flex gap-2 pt-1 max-w-xl">
+          <form onSubmit={handleQuickAdd} className="flex flex-col sm:flex-row gap-2 pt-1 max-w-xl">
             <input
               type="text"
               value={quickInput}
               onChange={(e) => setQuickInput(e.target.value)}
               placeholder="Quick equation input (e.g. y = x^3 - 3x or z = x^2 + y^2)..."
-              className="flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
+              className="flex-1 min-w-0 rounded-md border border-border bg-background px-3 py-2 sm:py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
             />
-            <Button variant="primary" size="sm" type="submit">
-              <Plus className="w-3.5 h-3.5 mr-1" />
+            <Button variant="primary" size="sm" type="submit" className="w-full sm:w-auto py-2 sm:py-1.5">
+              <Plus className="w-3.5 h-3.5" />
               <span>Plot</span>
             </Button>
           </form>
@@ -67,7 +67,7 @@ export const OverviewPage: React.FC = () => {
       </div>
 
       {/* Feature Navigation Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div
           onClick={() => setActiveSection('2d-graphs')}
           className="rounded-md border border-border bg-panel p-4 hover:border-text-muted/70 transition-colors cursor-pointer select-none"
@@ -96,7 +96,7 @@ export const OverviewPage: React.FC = () => {
             <ArrowRight className="w-3.5 h-3.5 text-text-muted" />
           </h3>
           <p className="text-xs text-text-muted mt-1 leading-snug">
-            Three.js WebGL surfaces $z=f(x,y)$, customizable colormaps, wireframes, and animated parameters.
+            Three.js WebGL surfaces z = f(x, y), customizable colormaps, wireframes, and animated parameters.
           </p>
         </div>
 
@@ -155,16 +155,16 @@ export const OverviewPage: React.FC = () => {
                 <div
                   key={eq.id}
                   onClick={() => setActiveSection('2d-graphs')}
-                  className="flex items-center justify-between p-2.5 rounded-md border border-border bg-background/60 hover:bg-background transition-colors cursor-pointer"
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-md border border-border bg-background/60 hover:bg-background transition-colors cursor-pointer min-w-0"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0 overflow-x-auto">
                     <span
-                      className="w-2.5 h-2.5 rounded-full"
+                      className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                       style={{ backgroundColor: eq.color }}
                     />
                     <MathView math={eq.latex || eq.rawInput} className="text-xs font-semibold" />
                   </div>
-                  <Badge variant="neutral" className="text-[11px]">
+                  <Badge variant="neutral" className="text-[11px] flex-shrink-0">
                     {eq.type}
                   </Badge>
                 </div>

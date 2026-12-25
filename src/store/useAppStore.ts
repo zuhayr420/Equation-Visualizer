@@ -40,6 +40,8 @@ interface AppState {
   setActiveSection: (section: ViewSection) => void;
   sidebarCollapsed: boolean;
   setSidebarCollapsed: (collapsed: boolean) => void;
+  mobileSidebarOpen: boolean;
+  setMobileSidebarOpen: (open: boolean) => void;
 
   // Theme
   theme: 'dark' | 'light';
@@ -82,6 +84,15 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>((set, get) => {
+  const syncThemeMeta = (theme: 'dark' | 'light') => {
+    if (typeof document !== 'undefined') {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#09090B' : '#FFFFFF');
+      }
+    }
+  };
+
   // Read saved theme from LocalStorage
   const savedTheme = (localStorage.getItem('mathvision_theme') as 'dark' | 'light') || 'dark';
   if (typeof document !== 'undefined') {
@@ -92,6 +103,7 @@ export const useAppStore = create<AppState>((set, get) => {
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
     }
+    syncThemeMeta(savedTheme);
   }
 
   // Read saved AI config from LocalStorage
@@ -107,9 +119,11 @@ export const useAppStore = create<AppState>((set, get) => {
 
   return {
     activeSection: 'overview',
-    setActiveSection: (activeSection) => set({ activeSection }),
+    setActiveSection: (activeSection) => set({ activeSection, mobileSidebarOpen: false }),
     sidebarCollapsed: false,
     setSidebarCollapsed: (sidebarCollapsed) => set({ sidebarCollapsed }),
+    mobileSidebarOpen: false,
+    setMobileSidebarOpen: (mobileSidebarOpen) => set({ mobileSidebarOpen }),
 
     theme: savedTheme,
     setTheme: (theme) => {
@@ -122,6 +136,7 @@ export const useAppStore = create<AppState>((set, get) => {
           document.documentElement.classList.add('light');
           document.documentElement.classList.remove('dark');
         }
+        syncThemeMeta(theme);
       }
       set({ theme });
     },

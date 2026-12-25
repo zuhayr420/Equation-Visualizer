@@ -49,6 +49,7 @@ export const EquationStudioPage: React.FC = () => {
           variant="primary"
           size="sm"
           onClick={() => setActiveSection('2d-graphs')}
+          className="self-start sm:self-auto"
         >
           <span>Open Full 2D Explorer</span>
           <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
@@ -58,9 +59,9 @@ export const EquationStudioPage: React.FC = () => {
       {/* Main Studio Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left Column: Equation Editor & Virtual Keypad */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 space-y-4 min-w-0">
           {/* Active Input Box */}
-          <div className="rounded-md border border-border bg-panel p-4 space-y-2.5">
+          <div className="rounded-md border border-border bg-panel p-3.5 sm:p-4 space-y-2.5">
             <span className="text-xs font-bold text-text-muted">Equation Input:</span>
             <form onSubmit={handleAdd} className="flex gap-2">
               <input
@@ -68,9 +69,9 @@ export const EquationStudioPage: React.FC = () => {
                 value={activeInput}
                 onChange={(e) => setActiveInput(e.target.value)}
                 placeholder="Enter equation (e.g. y = x^2 - 4x + 3)..."
-                className="flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
+                className="flex-1 min-w-0 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-text-main placeholder-text-muted/60 focus:border-text-main focus:outline-none focus:ring-1 focus:ring-border"
               />
-              <Button variant="primary" size="sm" type="submit">
+              <Button variant="primary" size="sm" type="submit" className="flex-shrink-0">
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>
               </Button>
@@ -97,9 +98,9 @@ export const EquationStudioPage: React.FC = () => {
         </div>
 
         {/* Right Column: Instant Live Graph & Properties Analysis */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="rounded-md border border-border bg-panel p-4">
-            <div className="mb-2.5 flex items-center justify-between border-b border-border/70 pb-2">
+        <div className="lg:col-span-7 space-y-5 min-w-0">
+          <div className="rounded-md border border-border bg-panel p-3.5 sm:p-4 min-w-0">
+            <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-border/70 pb-2">
               <h3 className="text-xs font-bold text-text-main">Synchronized 2D Preview</h3>
               <span className="text-[11px] text-text-muted">Plotly 2D Engine</span>
             </div>

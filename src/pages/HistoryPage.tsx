@@ -53,7 +53,7 @@ export const HistoryPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {history.length > 0 && (
             <>
               <Button
@@ -106,7 +106,7 @@ export const HistoryPage: React.FC = () => {
               className="rounded-md border border-border bg-panel p-3.5 transition-colors hover:border-text-muted/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1 flex-1 min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="primary" className="text-[10px]">
                     {item.category}
                   </Badge>
@@ -129,9 +129,11 @@ export const HistoryPage: React.FC = () => {
               {/* Actions */}
               <div className="flex items-center gap-1 self-end sm:self-center">
                 <button
+                  type="button"
                   onClick={() => handleCopy(item.id, item.result)}
-                  className="p-1 rounded-sm hover:bg-border/60 text-text-muted hover:text-text-main transition-colors"
+                  className="p-1.5 sm:p-1 rounded-sm hover:bg-border/60 text-text-muted hover:text-text-main transition-colors"
                   title="Copy result"
+                  aria-label="Copy result"
                 >
                   {copiedId === item.id ? (
                     <Check className="w-3.5 h-3.5 text-text-main" />
@@ -140,9 +142,11 @@ export const HistoryPage: React.FC = () => {
                   )}
                 </button>
                 <button
+                  type="button"
                   onClick={() => deleteHistoryItem(item.id)}
-                  className="p-1 rounded-sm hover:bg-panel-hover text-text-muted hover:text-text-main transition-colors"
+                  className="p-1.5 sm:p-1 rounded-sm hover:bg-panel-hover text-text-muted hover:text-text-main transition-colors"
                   title="Delete entry"
+                  aria-label="Delete entry"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

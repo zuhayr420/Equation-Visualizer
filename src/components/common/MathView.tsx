@@ -48,7 +48,7 @@ export const MathView: React.FC<MathViewProps> = ({
 
   return (
     <span
-      className={`inline-block font-math ${className}`}
+      className={`${block ? 'block overflow-x-auto max-w-full' : 'inline-block max-w-full align-middle'} font-math ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

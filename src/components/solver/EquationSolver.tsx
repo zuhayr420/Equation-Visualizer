@@ -208,65 +208,69 @@ export const EquationSolver: React.FC = () => {
       {/* Category selector */}
       <div className="flex items-center gap-1.5 border-b border-border pb-2.5 overflow-x-auto text-xs">
         <button
+          type="button"
           onClick={() => {
             setActiveTab('algebra');
             setOperation('solve');
             setInputVal('x^2 - 4x + 3 = 0');
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-bold transition-colors ${
+          className={`flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-sm font-bold transition-colors whitespace-nowrap flex-shrink-0 ${
             activeTab === 'algebra'
               ? 'bg-text-main text-background border border-text-main'
               : 'text-text-muted hover:text-text-main hover:bg-panel'
           }`}
         >
-          <Calculator className="w-3.5 h-3.5" />
+          <Calculator className="w-3.5 h-3.5 flex-shrink-0" />
           <span>Algebra & Polynomials</span>
         </button>
 
         <button
+          type="button"
           onClick={() => {
             setActiveTab('calculus');
             setOperation('differentiate');
             setInputVal('x^3 - 3x^2 + 2x');
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-bold transition-colors ${
+          className={`flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-sm font-bold transition-colors whitespace-nowrap flex-shrink-0 ${
             activeTab === 'calculus'
               ? 'bg-text-main text-background border border-text-main'
               : 'text-text-muted hover:text-text-main hover:bg-panel'
           }`}
         >
-          <Activity className="w-3.5 h-3.5" />
+          <Activity className="w-3.5 h-3.5 flex-shrink-0" />
           <span>Calculus (Derivatives & Integrals)</span>
         </button>
 
         <button
+          type="button"
           onClick={() => {
             setActiveTab('matrices');
             setOperation('matrix-det');
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-bold transition-colors ${
+          className={`flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-sm font-bold transition-colors whitespace-nowrap flex-shrink-0 ${
             activeTab === 'matrices'
               ? 'bg-text-main text-background border border-text-main'
               : 'text-text-muted hover:text-text-main hover:bg-panel'
           }`}
         >
-          <Grid3X3 className="w-3.5 h-3.5" />
+          <Grid3X3 className="w-3.5 h-3.5 flex-shrink-0" />
           <span>Linear Algebra & Matrices</span>
         </button>
 
         <button
+          type="button"
           onClick={() => {
             setActiveTab('roots');
             setOperation('roots');
             setInputVal('cos(x) - x');
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm font-bold transition-colors ${
+          className={`flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-sm font-bold transition-colors whitespace-nowrap flex-shrink-0 ${
             activeTab === 'roots'
               ? 'bg-text-main text-background border border-text-main'
               : 'text-text-muted hover:text-text-main hover:bg-panel'
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
           <span>Numerical Root Finding</span>
         </button>
       </div>
@@ -369,14 +373,14 @@ export const EquationSolver: React.FC = () => {
 
             {/* Definite integral bounds */}
             {operation === 'integrate-definite' && (
-              <div className="md:col-span-4 flex items-center gap-3">
+              <div className="md:col-span-4 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex-1">
                   <label className="block text-xs text-text-muted mb-1 font-bold">Lower Bound (a):</label>
                   <input
                     type="text"
                     value={lowerBound}
                     onChange={(e) => setLowerBound(e.target.value)}
-                    className="w-full rounded-md border border-border bg-background px-2.5 py-1 text-xs"
+                    className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 sm:py-1 text-xs"
                   />
                 </div>
                 <div className="flex-1">
@@ -385,7 +389,7 @@ export const EquationSolver: React.FC = () => {
                     type="text"
                     value={upperBound}
                     onChange={(e) => setUpperBound(e.target.value)}
-                    className="w-full rounded-md border border-border bg-background px-2.5 py-1 text-xs"
+                    className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 sm:py-1 text-xs"
                   />
                 </div>
               </div>
@@ -435,7 +439,7 @@ export const EquationSolver: React.FC = () => {
                           next[r][c] = val;
                           setMatrixA(next);
                         }}
-                        className="w-14 h-8 text-center rounded-sm border border-border bg-panel text-xs text-text-main"
+                        className="w-16 h-10 sm:w-14 sm:h-8 text-center rounded-sm border border-border bg-panel text-xs text-text-main"
                       />
                     ))
                   )}
@@ -459,7 +463,7 @@ export const EquationSolver: React.FC = () => {
                             next[r][c] = val;
                             setMatrixB(next);
                           }}
-                          className="w-14 h-8 text-center rounded-sm border border-border bg-panel text-xs text-text-main"
+                          className="w-16 h-10 sm:w-14 sm:h-8 text-center rounded-sm border border-border bg-panel text-xs text-text-main"
                         />
                       ))
                     )}
@@ -472,7 +476,7 @@ export const EquationSolver: React.FC = () => {
 
         {/* Solve Button */}
         <div className="flex justify-end pt-1">
-          <Button variant="primary" size="sm" onClick={handleSolve} className="px-4">
+          <Button variant="primary" size="sm" onClick={handleSolve} className="w-full sm:w-auto px-4 py-2 sm:py-1.5">
             <Sparkles className="w-3.5 h-3.5 mr-1.5" />
             Compute Verified Solution
           </Button>
@@ -481,7 +485,7 @@ export const EquationSolver: React.FC = () => {
 
       {/* Step-by-Step Solution Output */}
       {result && (
-        <div className="rounded-md border border-border bg-panel p-5 space-y-4">
+        <div className="rounded-md border border-border bg-panel p-3.5 sm:p-5 space-y-4 min-w-0">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/70 pb-3">
             <div>

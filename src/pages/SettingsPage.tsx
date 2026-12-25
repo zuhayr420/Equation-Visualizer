@@ -92,16 +92,16 @@ export const SettingsPage: React.FC = () => {
       <Card title="Interface & Mathematics Preferences" subtitle="Display and unit conventions">
         <div className="space-y-3.5 text-xs">
           {/* Theme Switch */}
-          <div className="flex items-center justify-between py-1.5 border-b border-border/70">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-2 border-b border-border/70">
             <div>
               <span className="font-bold text-text-main block">Color Theme:</span>
               <span className="text-text-muted">Choose dark or light visual interface.</span>
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
                 onClick={() => setTheme('dark')}
-                className={`px-2.5 py-1 rounded-sm flex items-center gap-1.5 border transition-colors text-xs ${
+                className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-sm flex items-center gap-1.5 border transition-colors text-xs ${
                   theme === 'dark'
                     ? 'border-text-main bg-text-main text-background font-bold'
                     : 'border-border bg-panel text-text-muted hover:text-text-main'
@@ -113,7 +113,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setTheme('light')}
-                className={`px-2.5 py-1 rounded-sm flex items-center gap-1.5 border transition-colors text-xs ${
+                className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-sm flex items-center gap-1.5 border transition-colors text-xs ${
                   theme === 'light'
                     ? 'border-text-main bg-text-main text-background font-bold'
                     : 'border-border bg-panel text-text-muted hover:text-text-main'
@@ -126,16 +126,16 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           {/* Angle Unit */}
-          <div className="flex items-center justify-between py-1.5 border-b border-border/70">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-2 border-b border-border/70">
             <div>
               <span className="font-bold text-text-main block">Trigonometric Angle Unit:</span>
               <span className="text-text-muted">Select default unit for trigonometric function evaluation.</span>
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
                 onClick={() => setGraphSettings({ angleUnit: 'rad' })}
-                className={`px-2.5 py-1 rounded-sm border text-xs transition-colors ${
+                className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-sm border text-xs transition-colors ${
                   graphSettings.angleUnit === 'rad'
                     ? 'border-text-main bg-text-main text-background font-bold'
                     : 'border-border bg-panel text-text-muted hover:text-text-main'
@@ -146,7 +146,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setGraphSettings({ angleUnit: 'deg' })}
-                className={`px-2.5 py-1 rounded-sm border text-xs transition-colors ${
+                className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-sm border text-xs transition-colors ${
                   graphSettings.angleUnit === 'deg'
                     ? 'border-text-main bg-text-main text-background font-bold'
                     : 'border-border bg-panel text-text-muted hover:text-text-main'
@@ -240,11 +240,12 @@ export const SettingsPage: React.FC = () => {
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
             <Button
               variant="outline"
               size="sm"
               onClick={handleTestConnection}
+              className="w-full sm:w-auto"
             >
               <RefreshCw className="w-3 h-3 mr-1" />
               <span>Test Connection</span>
@@ -254,6 +255,7 @@ export const SettingsPage: React.FC = () => {
               variant="primary"
               size="sm"
               onClick={handleSaveAIConfig}
+              className="w-full sm:w-auto"
             >
               {saveSuccess ? (
                 <>
@@ -271,7 +273,7 @@ export const SettingsPage: React.FC = () => {
       {/* Browser Storage Management */}
       <Card title="Browser Storage Management" subtitle="IndexedDB and LocalStorage controls">
         <div className="space-y-2.5 text-xs">
-          <div className="flex items-center justify-between py-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-1.5">
             <div>
               <span className="font-bold text-text-main block">Clear Calculation History</span>
               <span className="text-text-muted">Purges all recorded calculation history logs.</span>
@@ -280,6 +282,7 @@ export const SettingsPage: React.FC = () => {
               variant="danger"
               size="sm"
               onClick={clearHistory}
+              className="self-start sm:self-auto"
             >
               <Trash2 className="w-3.5 h-3.5 mr-1" />
               <span>Clear History</span>

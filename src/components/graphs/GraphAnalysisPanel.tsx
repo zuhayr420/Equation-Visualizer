@@ -53,11 +53,11 @@ export const GraphAnalysisPanel: React.FC = () => {
       </div>
 
       {/* Selected Equation LaTeX */}
-      <div className="p-2.5 rounded-md bg-background/60 border border-border/70 flex items-center justify-between">
-        <div className="overflow-x-auto">
+      <div className="p-2.5 rounded-md bg-background/60 border border-border/70 flex flex-wrap items-center justify-between gap-2">
+        <div className="overflow-x-auto min-w-0">
           <MathView math={selectedEquation.latex || selectedEquation.rawInput} className="text-xs font-semibold" />
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 flex-shrink-0">
           <Button
             variant="ghost"
             size="sm"
@@ -84,7 +84,7 @@ export const GraphAnalysisPanel: React.FC = () => {
         <div className="p-3.5 rounded-md bg-panel border border-border text-xs text-text-muted space-y-1">
           <p className="font-bold text-text-main">Surface / Implicit Equation</p>
           <p>
-            Detailed roots and 1D interval analysis are designed for explicit curves $y = f(x)$. For 3D surfaces, view them interactively in the 3D Studio.
+            Detailed roots and 1D interval analysis are designed for explicit curves y = f(x). For 3D surfaces, view them interactively in the 3D Studio.
           </p>
         </div>
       )}

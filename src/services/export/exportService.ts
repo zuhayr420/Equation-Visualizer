@@ -1,5 +1,3 @@
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import type { HistoryItem, Project } from '../../types';
 
 export class ExportService {
@@ -36,8 +34,9 @@ export class ExportService {
       }
     }
 
-    // Fallback: html2canvas
+    // Fallback: html2canvas (lazy-loaded on demand)
     try {
+      const { default: html2canvas } = await import('html2canvas');
       const canvas = await html2canvas(el, { backgroundColor: '#0B1020', scale: 2 });
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
@@ -113,6 +112,10 @@ export class ExportService {
     if (!el) return;
 
     try {
+      const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
       const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#0B1020' });
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF('p', 'mm', 'a4');

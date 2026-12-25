@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Sun,
   Moon,
@@ -35,11 +35,12 @@ export const Header: React.FC = () => {
     theme,
     toggleTheme,
     sidebarCollapsed,
-    setSidebarCollapsed,
+    setMobileSidebarOpen,
     currentProject,
     saveCurrentProject,
     addEquation,
     equations,
+    graphSettings,
     history,
   } = useAppStore();
 
@@ -47,6 +48,26 @@ export const Header: React.FC = () => {
   const [quickModalOpen, setQuickModalOpen] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setExportMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExportMenuOpen(false);
+    };
+    if (exportMenuOpen) {
+      document.addEventListener('mousedown', handleOutsideClick);
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [exportMenuOpen]);
 
   const handleSave = async () => {
     await saveCurrentProject();
@@ -63,41 +84,58 @@ export const Header: React.FC = () => {
     }
   };
 
+  const handleExportProjectJSON = () => {
+    const projectToExport = currentProject || {
+      id: `sandbox_${Date.now()}`,
+      name: 'MathVision Sandbox Project',
+      description: 'Exported workspace snapshot',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      equations,
+      graphSettings,
+    };
+    ExportService.exportProjectJSON(projectToExport);
+  };
+
   return (
     <header
-      className={`sticky top-0 z-20 flex items-center justify-between h-14 px-5 border-b border-border bg-background/95 backdrop-blur-xs transition-all duration-200 ${
-        sidebarCollapsed ? 'ml-16' : 'ml-60'
+      className={`sticky top-0 z-20 flex items-center justify-between gap-2 h-14 px-3 sm:px-5 border-b border-border bg-background/95 backdrop-blur-sm transition-all duration-200 ml-0 ${
+        sidebarCollapsed ? 'md:ml-16' : 'md:ml-60'
       }`}
     >
       {/* Left: Mobile Toggle & Section Title */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2 min-w-0 flex-1">
         <button
-          onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-          className="p-1.5 -ml-1.5 rounded text-text-muted hover:text-text-main md:hidden"
+          type="button"
+          onClick={() => setMobileSidebarOpen(true)}
+          className="p-2 -ml-1.5 rounded-md text-text-muted hover:text-text-main hover:bg-panel transition-colors md:hidden flex-shrink-0"
+          aria-label="Open navigation menu"
         >
-          <Menu className="w-4 h-4" />
+          <Menu className="w-5 h-5" />
         </button>
-        <div>
-          <h1 className="text-sm font-bold text-text-main leading-tight">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-sm font-bold text-text-main leading-tight truncate">
             {SECTION_TITLES[activeSection] || 'MathVision'}
           </h1>
-          <p className="text-[11px] text-text-muted hidden sm:block leading-none mt-0.5">
+          <p className="text-[11px] text-text-muted hidden sm:block leading-none mt-0.5 truncate">
             {currentProject ? `Project: ${currentProject.name}` : 'Default Sandbox Project'}
           </p>
         </div>
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         {/* Quick Add Equation Button */}
         <Button
           variant="outline"
           size="sm"
           onClick={() => setQuickModalOpen(true)}
-          className="hidden sm:inline-flex"
+          title="Quick Equation Input"
+          aria-label="Quick Equation Input"
+          className="p-2 sm:px-2.5 sm:py-1.5"
         >
           <Plus className="w-3.5 h-3.5" />
-          <span>Quick Equation</span>
+          <span className="hidden sm:inline">Quick Equation</span>
         </Button>
 
         {/* Save Project Button */}
@@ -106,6 +144,8 @@ export const Header: React.FC = () => {
           size="sm"
           onClick={handleSave}
           title="Save active workspace to IndexedDB"
+          aria-label="Save project"
+          className="p-2 sm:px-2.5 sm:py-1.5"
         >
           {isSaved ? (
             <>
@@ -121,12 +161,15 @@ export const Header: React.FC = () => {
         </Button>
 
         {/* Export Dropdown */}
-        <div className="relative">
+        <div className="relative" ref={exportMenuRef}>
           <Button
             variant="outline"
             size="sm"
             onClick={() => setExportMenuOpen(!exportMenuOpen)}
             title="Export project or workspace data"
+            aria-label="Export options"
+            aria-expanded={exportMenuOpen}
+            className="p-2 sm:px-2.5 sm:py-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Export</span>
@@ -134,30 +177,31 @@ export const Header: React.FC = () => {
 
           {exportMenuOpen && (
             <div
-              className="absolute right-0 mt-1 w-48 rounded-md border border-border bg-panel shadow-md py-1 z-50 text-xs"
+              className="absolute right-0 mt-1.5 w-48 max-w-[calc(100vw-1.5rem)] rounded-md border border-border bg-panel shadow-md py-1 z-50 text-xs"
               onClick={() => setExportMenuOpen(false)}
             >
               <button
+                type="button"
                 onClick={() => ExportService.exportReportPDF('root')}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-text-main hover:bg-panel-hover"
+                className="w-full flex items-center gap-2 px-3 py-2 sm:py-1.5 text-left text-text-main hover:bg-panel-hover"
               >
-                <FileText className="w-3.5 h-3.5 text-text-muted" />
+                <FileText className="w-3.5 h-3.5 text-text-muted flex-shrink-0" />
                 <span>Export PDF Summary</span>
               </button>
               <button
-                onClick={() => {
-                  if (currentProject) ExportService.exportProjectJSON(currentProject);
-                }}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-text-main hover:bg-panel-hover"
+                type="button"
+                onClick={handleExportProjectJSON}
+                className="w-full flex items-center gap-2 px-3 py-2 sm:py-1.5 text-left text-text-main hover:bg-panel-hover"
               >
-                <FolderKanban className="w-3.5 h-3.5 text-text-muted" />
+                <FolderKanban className="w-3.5 h-3.5 text-text-muted flex-shrink-0" />
                 <span>Export Project JSON</span>
               </button>
               <button
+                type="button"
                 onClick={() => ExportService.exportHistoryCSV(history)}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-text-main hover:bg-panel-hover"
+                className="w-full flex items-center gap-2 px-3 py-2 sm:py-1.5 text-left text-text-main hover:bg-panel-hover"
               >
-                <Download className="w-3.5 h-3.5 text-text-muted" />
+                <Download className="w-3.5 h-3.5 text-text-muted flex-shrink-0" />
                 <span>Export History CSV</span>
               </button>
             </div>
@@ -171,6 +215,7 @@ export const Header: React.FC = () => {
           onClick={toggleTheme}
           title={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
           aria-label="Toggle Theme"
+          className="p-2 sm:p-1.5"
         >
           {theme === 'dark' ? (
             <Sun className="w-4 h-4 text-text-muted hover:text-text-main" />
